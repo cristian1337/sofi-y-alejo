@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofi & Alejo - Nuestra Boda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./assets/main.css">
+</head>
+
+<body>
+
+    <!-- Welcome Overlay -->
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <img style="max-width: 120px;" src="./assets/imgs/nuestra-boda.png">
+            <img style="max-width: 300px;" src="./assets/imgs/nombres.png">
+            <p>Nos casamos el 23 de agosto, y nos
+                encantaría que nos acompañes.</p>
+            <button class="enter-button" id="enterButton">Clic para abrir invitación</button>
+        </div>
+    </div>
+
+    <!-- Music Control Button -->
+    <button id="musicControl" class="music-control" aria-label="Control de música">
+        🎵
+    </button>
+
+    <!-- Background Audio -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./assets/mp3/Zoé - Soñé (MTV Unplugged).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Decorative Birds -->
+        <img src="./assets/imgs/arriba-izquierda.png" class="bird-decoration bird-top-left" alt="Decoración floral">
+        <img src="./assets/imgs/abajo-derecha.png" class="bird-decoration bird-bottom-right" alt="Decoración floral">
+
+        <div class="verse">
+            <div class="verse-text">“Por encima de todo, vístanse de amor, que es el lazo de la perfección.”</div>
+            <div class="verse-reference">Colosenses 3:14</div>
+        </div>
+
+        <img class="nuestra-boda" src="./assets/imgs/nuestra-boda.png">
+
+        <div class="names">
+            <img src="./assets/imgs/nombres.png">
+        </div>
+
+        <p class="invitation-text">
+            Con la bendición de Dios, y con la alegría de unir nuestras vidas en su amor, queremos compartir con ustedes
+            este día tan especial.
+        </p>
+
+        <div class="date-section">
+            <p class="wedding-date">Sábado 13 de diciembre de 2025</p>
+
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">0</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">0</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">0</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">0</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story-section">
+        <div class="our-story-container">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div class="story-content">
+                <div class="story-image">
+                    <img src="./assets/imgs/foto-pareja.jpeg" alt="Sofi y Alejo">
+                </div>
+                <div class="story-text">
+                    <p>Cada historia de amor es especial, pero la nuestra es nuestra favorita. Desde el momento en que
+                        nos conocimos, supimos que Dios había puesto a alguien especial en nuestras vidas.</p>
+                    <p>Hoy, después de compartir tantos momentos inolvidables, queremos dar el siguiente paso y celebrar
+                        nuestro amor junto a las personas más importantes de nuestras vidas.</p>
+                    <p class="highlight">¡Y tú eres una de esas personas especiales!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section">
+        <h2 class="section-title">Ceremonias</h2>
+        <div class="events-container">
+            <div class="event-card">
+                <div class="event-icon"><img src="./assets/imgs/icono-iglesia.png"></div>
+                <h3 class="event-title">Ceremonia Religiosa</h3>
+                <div class="event-details">
+                    <p><strong>Parroquia Santa Laura</strong></p>
+                    <p>Urbanizacion:<br>
+                        Comfamiliar Ciudadela del Café, Pereira
+                        Sector Parque Industrial</p>
+                    <p class="event-time">⏰ 04:00 pm</p>
+                </div>
+                <a href="https://maps.app.goo.gl/5HgrR8GhDUrXdzLB9"
+                    target="_blank" class="map-button">Ver en mapa</a>
+            </div>
+
+            <div class="event-card">
+                <div class="event-icon"><img src="./assets/imgs/icono-recepcion.png"></div>
+                <h3 class="event-title">Recepción y Fiesta</h3>
+                <div class="event-details">
+                    <p><strong>Finca Boda Campestre</strong></p>
+                    <p>Finca monte carmelo
+                        sector combia</p>
+                    <p class="event-time">⏰ 07:00 pm</p>
+                </div>
+                <a href="https://maps.app.goo.gl/h5dVQQuwvkNhmuPz5"
+                    target="_blank" class="map-button">Ver en mapa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dress Code Section -->
+    <section class="dress-code-section">
+        <div class="dress-code-container">
+            <div class="dress-code-header">
+                <h2 class="section-title">Código de Vestuario</h2>
+                <p class="dress-code-subtitle">Dress Code</p>
+            </div>
+            <div class="dress-code-cards">
+                <div class="dress-card">
+                    <h3>👗 Mujeres</h3>
+                    <p>vestido del color que prefieras excepto blanco, tonos nude y tonos rosas</p>
+                </div>
+                <div class="dress-card">
+                    <h3>👔 Hombres</h3>
+                    <p>camisa blanca  o guayabera  con pantalón.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Section -->
+    <section class="gift-section">
+        <div class="gift-content">
+            <h2 class="section-title">Lluvia de Sobres</h2>
+            <div class="gift-icon"><img src="./assets/imgs/sobres.png"></div>
+            <p class="gift-text">
+                Amamos a los más pequeños y las mascotas, pero este día especial ha sido pensado para disfrutarse solo entre adultos.
+Agradecemos de corazón tu comprensión.
+            </p>
+        </div>
+    </section>
+
+    <!-- Photo Section -->
+    <section class="photo-section">
+        <div class="photo-content">
+            <h2 class="section-title">Por favor confirmar asistencia</h2>
+            <p class="photo-text" style="margin-top: 20px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Finca+Boda+Campestre+Calle+153+Av+Boyacá+Bogotá"
+                    target="_blank" class="map-button">Confirmar</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Sofi & Alejo</p>
+        <p>13 de Diciembre 2025</p>
+        <p style="margin-top: 20px; font-size: 0.9rem;">¡No faltes! Tu presencia es nuestro mejor regalo</p>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const weddingDate = new Date('2025-12-13T17:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<h2 style="color: #b8253c; font-family: Playfair Display;">¡Hoy es nuestro gran día!</h2>';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.event-card, .dress-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Welcome Overlay and Music Control
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const enterButton = document.getElementById('enterButton');
+        const musicControl = document.getElementById('musicControl');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let isPlaying = false;
+
+        function startMusic() {
+            backgroundMusic.play().then(() => {
+                musicControl.textContent = '🎶';
+                musicControl.classList.add('playing');
+                isPlaying = true;
+                console.log('Music started successfully');
+            }).catch(e => {
+                console.log('Error playing music:', e);
+                musicControl.textContent = '🎵';
+            });
+        }
+
+        // Handle Enter button click
+        enterButton.addEventListener('click', function() {
+            // Hide overlay
+            welcomeOverlay.classList.add('hidden');
+
+            // Start music immediately after user interaction
+            startMusic();
+
+            // Remove overlay from DOM after animation
+            setTimeout(() => {
+                welcomeOverlay.remove();
+            }, 500);
+        });
+
+        // Music control button
+        musicControl.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                musicControl.textContent = '🎵';
+                musicControl.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                startMusic();
+            }
+        });
+    </script>
+</body>
+
+</html>

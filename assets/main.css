@@ -1,0 +1,628 @@
+@font-face {
+    font-family: 'Allegro';
+    src: url('../assets/fonts/ALLEGRO.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Bodoni';
+    src: url('../assets/fonts/Bodoni\ 72\ Smallcaps\ Book.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f9f6f2;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #f9f6f2 0%, #fff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.bird-decoration {
+    position: absolute;
+    opacity: 0.7;
+}
+
+.bird-top-left {
+    top: 20px;
+    left: 20px;
+    width: 250px;
+    height: auto;
+}
+
+.bird-top-right {
+    top: 20px;
+    right: 20px;
+    width: 220px;
+    height: auto;
+}
+
+.bird-bottom-left {
+    bottom: 20px;
+    left: 20px;
+    width: 220px;
+    height: auto;
+}
+
+.bird-bottom-right {
+    bottom: 20px;
+    right: 20px;
+    width: 250px;
+    height: auto;
+}
+
+.our-story-section {
+    padding: 30px 20px;
+    background: white;
+}
+
+.our-story-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.story-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.story-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.story-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.story-text {
+    font-size: 1.8rem;
+    line-height: 1.8;
+    color: #666;
+}
+
+.story-text p {
+    margin-bottom: 20px;
+    font-family: 'Bodoni', serif;
+    line-height: 1;
+}
+
+.story-text .highlight {
+    font-family: 'Allegro', serif;
+    font-size: 2rem;
+    color: #b8253c;
+    font-weight: 600;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.verse {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #666;
+    margin-bottom: 10px;
+    max-width: 320px;
+    z-index: 2;
+}
+
+.verse-text {
+    margin-bottom: 5px;
+    font-family: 'Bodoni', serif;
+    font-size: 1.3rem;
+}
+
+.verse-reference {
+    font-size: 1.5rem;
+    color: #999;
+    font-family: 'Allegro', serif;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #b8253c;
+    margin: 30px 0;
+    z-index: 2;
+}
+
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    color: #d4a574;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    z-index: 2;
+    line-height: 1.2;
+}
+
+.invitation-text {
+    max-width: 700px;
+    font-size: 1.8rem;
+    line-height: 1;
+    margin: 30px auto;
+    color: #555;
+    z-index: 2;
+    font-family: 'Bodoni', serif;
+}
+
+.date-section {
+    margin: 40px 0;
+    z-index: 2;
+}
+
+.wedding-date {
+    font-family: 'Bodoni', serif;
+    font-size: 3rem;
+    color: #333;
+    margin: 20px 0;
+    line-height: 1;
+}
+
+.countdown {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    min-width: 100px;
+}
+
+.countdown-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #b8253c;
+}
+
+.countdown-label {
+    font-size: 0.7rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.events-section {
+    padding: 60px 20px;
+    background: white;
+}
+
+.section-title {
+    font-family: 'Allegro', serif;
+    font-size: 3.2rem;
+    text-align: center;
+    color: #b8253c;
+    margin-bottom: 50px;
+}
+
+.events-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.event-card {
+    background: #f9f6f2;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.event-title {
+    font-family: 'Allegro', serif;
+    font-size: 2.5rem;
+    color: #b8253c;
+    margin-bottom: 15px;
+}
+
+.event-details {
+    font-family: 'Bodoni', serif;
+    font-size: 1.3rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.event-details p {
+    line-height: 1;
+}
+
+.event-time {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.map-button {
+    display: inline-block;
+    background: #b8253c;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: background 0.3s ease;
+    font-family: 'Bodoni', serif;
+    font-size: 1.4rem;
+}
+
+.map-button:hover {
+    background: #8f1d30;
+}
+
+.dress-code-section {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #f9f6f2 0%, #fff 100%);
+}
+
+.dress-code-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.dress-code-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dress-code-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+}
+
+.dress-code-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.dress-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.dress-card h3 {
+    font-family: 'Allegro', serif;
+    color: #b8253c;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dress-card p {
+    color: #666;
+    line-height: 1.6;
+    font-family: 'Bodoni', serif;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.gift-section {
+    padding: 60px 20px;
+    background: white;
+    text-align: center;
+}
+
+.gift-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.gift-icon img {
+    max-width: 140px;
+}
+
+.gift-text {
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #666;
+    margin: 20px 0;
+    font-family: 'Bodoni', serif;
+}
+
+.photo-section {
+    padding: 60px 20px;
+    background: #f9f6f2;
+}
+
+.photo-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.photo-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #666;
+}
+
+.footer {
+    background: #b8253c;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.footer-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.nuestra-boda {
+    max-width: 180px;
+    margin-top: 30px;
+}
+
+.names img {
+    max-width: 400px;
+}
+
+.event-icon img {
+    max-width: 100px;
+}
+
+@media (max-width: 768px) {
+    .names {
+        font-size: 3.5rem;
+    }
+    
+    .bird-decoration {
+        width: 120px !important;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .countdown {
+        gap: 10px;
+    }
+    
+    .countdown-item {
+        min-width: 80px;
+        padding: 15px;
+    }
+    
+    .countdown-number {
+        font-size: 2rem;
+    }
+
+    .story-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .story-text {
+        font-size: 1.5rem;
+    }
+
+    .invitation-text {
+        font-size: 1.5rem;
+    }
+    .verse {
+        margin-top: 65px;
+    }
+    .invitation-text {
+        margin: 0;
+    }
+}
+
+.floral-detail {
+    display: inline-block;
+    margin: 0 10px;
+    color: #d4a574;
+}
+
+.music-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    background: #b8253c;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(184, 37, 60, 0.4);
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1.5rem;
+}
+
+.music-control:hover {
+    transform: scale(1.1);
+    box-shadow: 0 7px 25px rgba(184, 37, 60, 0.6);
+}
+
+.music-control.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 5px 20px rgba(184, 37, 60, 0.4);
+    }
+    50% {
+        box-shadow: 0 5px 30px rgba(184, 37, 60, 0.8);
+    }
+}
+
+/* Welcome Overlay */
+.welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.welcome-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.welcome-content {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #b8253c;
+    margin-bottom: 20px;
+}
+
+.welcome-content p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.enter-button {
+    background: #b8253c;
+    color: white;
+    border: none;
+    padding: 15px 50px;
+    border-radius: 30px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Bodoni', sans-serif;
+    font-weight: 600;
+}
+
+.enter-button:hover {
+    background: #8f1d30;
+    transform: scale(1.05);
+}
+
+.music-note {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Welcome Overlay Additional Styles */
+.welcome-content h2 {
+    font-family: 'Allegro', serif;
+    font-size: 3rem;
+    color: #b8253c;
+    margin-bottom: 20px;
+}
+
+.welcome-content p {
+    font-size: 1.8rem;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1;
+    font-family: 'Bodoni', serif;
+}
+
+@media (max-width: 768px) {
+    .welcome-content {
+        padding: 30px;
+        max-width: 90%;
+    }
+
+    .welcome-content h2 {
+        font-size: 4rem;
+        font-family: 'Allegro', serif;
+    }
+
+    .welcome-content p {
+        font-size: 2rem;
+        font-family: 'Bodoni', serif;
+        line-height: 1;
+    }
+
+    .music-control {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}

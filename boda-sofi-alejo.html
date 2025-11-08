@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofi & Alejo - Nuestra Boda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f9f6f2;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f9f6f2 0%, #fff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bird-decoration {
+            position: absolute;
+            opacity: 0.7;
+        }
+
+        .bird-top-left {
+            top: 20px;
+            left: 20px;
+            width: 250px;
+            height: auto;
+        }
+
+        .bird-top-right {
+            top: 20px;
+            right: 20px;
+            width: 220px;
+            height: auto;
+        }
+
+        .bird-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            width: 220px;
+            height: auto;
+        }
+
+        .bird-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            width: 250px;
+            height: auto;
+        }
+
+        .our-story-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .our-story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .story-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+        }
+
+        .story-text .highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #b8253c;
+            font-weight: 600;
+            margin-top: 30px;
+        }
+
+        .verse {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .verse-text {
+            margin-bottom: 5px;
+        }
+
+        .verse-reference {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #b8253c;
+            margin: 30px 0;
+            z-index: 2;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #d4a574;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            z-index: 2;
+            line-height: 1.2;
+        }
+
+        .invitation-text {
+            max-width: 700px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 30px auto;
+            color: #555;
+            z-index: 2;
+        }
+
+        .date-section {
+            margin: 40px 0;
+            z-index: 2;
+        }
+
+        .wedding-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-width: 100px;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #b8253c;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .events-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #b8253c;
+            margin-bottom: 50px;
+        }
+
+        .events-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .event-card {
+            background: #f9f6f2;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #b8253c;
+            margin-bottom: 15px;
+        }
+
+        .event-details {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .event-time {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .map-button {
+            display: inline-block;
+            background: #b8253c;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+
+        .map-button:hover {
+            background: #8f1d30;
+        }
+
+        .dress-code-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f9f6f2 0%, #fff 100%);
+        }
+
+        .dress-code-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .dress-code-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .dress-code-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .dress-code-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .dress-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dress-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #b8253c;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dress-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .gift-section {
+            padding: 60px 20px;
+            background: white;
+            text-align: center;
+        }
+
+        .gift-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .gift-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .gift-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .photo-section {
+            padding: 60px 20px;
+            background: #f9f6f2;
+        }
+
+        .photo-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .photo-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .footer {
+            background: #b8253c;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .names {
+                font-size: 3.5rem;
+            }
+            
+            .bird-decoration {
+                width: 120px !important;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .story-text {
+                font-size: 1rem;
+            }
+
+            .invitation-text {
+                font-size: 1rem;
+            }
+        }
+
+        .floral-detail {
+            display: inline-block;
+            margin: 0 10px;
+            color: #d4a574;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: #b8253c;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(184, 37, 60, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.5rem;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 7px 25px rgba(184, 37, 60, 0.6);
+        }
+
+        .music-control.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(184, 37, 60, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(184, 37, 60, 0.8);
+            }
+        }
+
+        /* Welcome Overlay */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        .welcome-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #b8253c;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .enter-button {
+            background: #b8253c;
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .enter-button:hover {
+            background: #8f1d30;
+            transform: scale(1.05);
+        }
+
+        .music-note {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Overlay -->
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <div class="music-note">🎵</div>
+            <h2>Sofi & Alejo</h2>
+            <p>Bienvenido a nuestra página de boda.<br>Haz clic para entrar y disfrutar de nuestra música especial.</p>
+            <button class="enter-button" id="enterButton">Entrar</button>
+        </div>
+    </div>
+
+    <!-- Music Control Button -->
+    <button id="musicControl" class="music-control" aria-label="Control de música">
+        🎵
+    </button>
+
+    <!-- Audio Player (Hidden) -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./cancion-boda.mp3" type="audio/mpeg">
+        <!-- Fallback to Spotify embed if local file not available -->
+    </audio>
+
+    <!-- Spotify Embed (Fallback) -->
+    <div id="spotifyFallback" style="position: fixed; bottom: 20px; left: 20px; display: none; z-index: 999;">
+        <iframe src="https://open.spotify.com/embed/track/2VhJ4nrPorAbySEgO4V0BS?utm_source=generator&theme=0" width="300" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Decorative Birds -->
+        <img src="./arriba-izquierda.png" class="bird-decoration bird-top-left" alt="Decoración floral">
+        <img src="./abajo-derecha.png" class="bird-decoration bird-bottom-right" alt="Decoración floral">
+
+        <div class="verse">
+            <div class="verse-text">"Toda buena dádiva y todo don perfecto descienden de lo alto,<br>que es el Padre de la Creación."</div>
+            <div class="verse-reference">- Eclesiastés 3:11</div>
+        </div>
+
+        <h1 class="title">Nuestra Boda</h1>
+
+        <div class="names">
+            Sofi <span class="floral-detail">❦</span> Alejo
+        </div>
+
+        <p class="invitation-text">
+            Con la bendición de Dios, y con la alegría de unir nuestras vidas en matrimonio, 
+            queremos que celebres con nosotros el comienzo de nuestro amor eterno
+        </p>
+
+        <div class="date-section">
+            <p class="wedding-date">Sábado 13 de diciembre de 2025</p>
+            
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">0</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">0</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">0</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">0</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story-section">
+        <div class="our-story-container">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div class="story-content">
+                <div class="story-image">
+                    <img src="./foto-pareja.jpeg" alt="Sofi y Alejo">
+                </div>
+                <div class="story-text">
+                    <p>Cada historia de amor es especial, pero la nuestra es nuestra favorita. Desde el momento en que nos conocimos, supimos que Dios había puesto a alguien especial en nuestras vidas.</p>
+                    <p>Hoy, después de compartir tantos momentos inolvidables, queremos dar el siguiente paso y celebrar nuestro amor junto a las personas más importantes de nuestras vidas.</p>
+                    <p class="highlight">¡Y tú eres una de esas personas especiales!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section">
+        <h2 class="section-title">Ceremonias</h2>
+        <div class="events-container">
+            <div class="event-card">
+                <div class="event-icon">⛪</div>
+                <h3 class="event-title">Ceremonia Religiosa</h3>
+                <div class="event-details">
+                    <p><strong>Parroquia Santa Laura</strong></p>
+                    <p>Carrera 54 #162-31<br>Bogotá</p>
+                    <p class="event-time">⏰ 05:00 pm</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Parroquia+Santa+Laura+Carrera+54+162-31+Bogotá" target="_blank" class="map-button">Ver en mapa</a>
+            </div>
+
+            <div class="event-card">
+                <div class="event-icon">💍</div>
+                <h3 class="event-title">Recepción y Fiesta</h3>
+                <div class="event-details">
+                    <p><strong>Finca Boda Campestre</strong></p>
+                    <p>Calle 153 Av. Boyacá<br>Bogotá</p>
+                    <p class="event-time">⏰ 07:00 pm</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Finca+Boda+Campestre+Calle+153+Av+Boyacá+Bogotá" target="_blank" class="map-button">Ver en mapa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dress Code Section -->
+    <section class="dress-code-section">
+        <div class="dress-code-container">
+            <div class="dress-code-header">
+                <h2 class="section-title">Código de Vestuario</h2>
+                <p class="dress-code-subtitle">Dress Code</p>
+            </div>
+            <div class="dress-code-cards">
+                <div class="dress-card">
+                    <h3>👗 Mujeres</h3>
+                    <p>Vestido del color que prefieras excepto blanco, tonos muy claros o estampados</p>
+                </div>
+                <div class="dress-card">
+                    <h3>👔 Hombres</h3>
+                    <p>Camisa blanca o clara/negra, con pantalón</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Section -->
+    <section class="gift-section">
+        <div class="gift-content">
+            <h2 class="section-title">Lluvia de Sobres</h2>
+            <div class="gift-icon">💌</div>
+            <p class="gift-text">
+                Apelamos a los protocolos y la cortesía, pero sobre todo al especial mundo personal 
+                que nos une y que hoy quiere expresarse en un detalle material.
+            </p>
+            <p class="gift-text">
+                <strong>No queremos regalos envueltos, solo envolvernos con cariño.</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Photo Section -->
+    <section class="photo-section">
+        <div class="photo-content">
+            <h2 class="section-title">Fotografía y Video</h2>
+            <p class="photo-text">
+                Queremos capturar cada momento especial de nuestra boda. 
+                Les pedimos que durante la ceremonia y los momentos especiales, 
+                disfruten del momento presente y dejen que nuestros fotógrafos y videógrafos 
+                profesionales capturen estos recuerdos para nosotros.
+            </p>
+            <p class="photo-text" style="margin-top: 20px;">
+                <strong>¡Pero no olviden traer su mejor sonrisa y energía para celebrar con nosotros!</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Sofi & Alejo</p>
+        <p>13 de Diciembre 2025</p>
+        <p style="margin-top: 20px; font-size: 0.9rem;">¡No faltes! Tu presencia es nuestro mejor regalo</p>
+    </footer>
+
+    <script>
+        // Welcome Overlay and Music Control
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const enterButton = document.getElementById('enterButton');
+        const musicControl = document.getElementById('musicControl');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const spotifyFallback = document.getElementById('spotifyFallback');
+        let isPlaying = false;
+        let audioAvailable = true;
+
+        // Check if audio file is available
+        backgroundMusic.addEventListener('error', function() {
+            console.log('Audio file not found, showing Spotify player');
+            audioAvailable = false;
+            spotifyFallback.style.display = 'block';
+            musicControl.style.display = 'none';
+        });
+
+        function startMusic() {
+            if (!audioAvailable) {
+                console.log('Using Spotify player instead');
+                return;
+            }
+
+            backgroundMusic.play().then(() => {
+                musicControl.textContent = '🎶';
+                musicControl.classList.add('playing');
+                isPlaying = true;
+                console.log('Music started successfully');
+            }).catch(e => {
+                console.log('Error playing music:', e);
+                musicControl.textContent = '🎵';
+                // Show Spotify fallback if audio fails
+                if (!audioAvailable) {
+                    spotifyFallback.style.display = 'block';
+                    musicControl.style.display = 'none';
+                }
+            });
+        }
+
+        // Handle Enter button click
+        enterButton.addEventListener('click', function() {
+            // Hide overlay
+            welcomeOverlay.classList.add('hidden');
+            
+            // Start music immediately after user interaction
+            startMusic();
+            
+            // Remove overlay from DOM after animation
+            setTimeout(() => {
+                welcomeOverlay.remove();
+            }, 500);
+        });
+
+        // Music control button
+        musicControl.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                musicControl.textContent = '🎵';
+                musicControl.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                startMusic();
+            }
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const weddingDate = new Date('2025-12-13T17:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<h2 style="color: #b8253c; font-family: Playfair Display;">¡Hoy es nuestro gran día!</h2>';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.event-card, .dress-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
